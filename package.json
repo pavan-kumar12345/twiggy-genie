@@ -1,0 +1,26 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace @twiggy/api run dev",
+    "dev:web": "npm --workspace @twiggy/web run dev",
+    "db:push": "npm --workspace @twiggy/api run db:push",
+    "data:inspect": "tsx scripts/inspect-dataset.ts",
+    "data:import": "tsx scripts/import-dataset.ts",
+    "eval": "tsx scripts/eval.ts",
+    "typecheck": "tsc --noEmit",
+    "seed": "npm --workspace @twiggy/api run seed",
+    "start:api": "npm --workspace @twiggy/api run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
